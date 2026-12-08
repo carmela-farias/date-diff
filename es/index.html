@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de días entre fechas – Días, semanas y meses | DateDiffCalc</title>
+  <meta name="description" content="Calculá gratis cuántos días hay entre dos fechas. Obtené el resultado en días, semanas, meses, años, horas y días hábiles al instante, con la opción de incluir el día final." />
+  <link rel="canonical" href="https://datediffcalc.com/es/" />
+  <link rel="alternate" hreflang="en" href="https://datediffcalc.com/" />
+  <link rel="alternate" hreflang="es" href="https://datediffcalc.com/es/" />
+  <link rel="alternate" hreflang="x-default" href="https://datediffcalc.com/" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DateDiffCalc" />
+  <meta property="og:url" content="https://datediffcalc.com/es/" />
+  <meta property="og:title" content="Calculadora de días entre fechas" />
+  <meta property="og:description" content="¿Cuántos días, semanas o meses hay entre dos fechas? Calculalo al instante." />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:image" content="https://datediffcalc.com/img/og-es.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Calculadora de días entre fechas – cuántos días hay entre dos fechas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://datediffcalc.com/img/og-es.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculadora de días entre fechas",
+    "url": "https://datediffcalc.com/es/",
+    "description": "Calculá la cantidad de días, semanas, meses, años, horas y días hábiles entre dos fechas.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "es",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Cómo se calculan los días entre dos fechas?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Se resta la fecha inicial a la fecha final. Del 1 al 31 de enero hay 30 días. Si también contás el día final, son 31." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿La calculadora incluye el día final?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No por defecto, que es la forma estándar de contar días transcurridos. Tildá \"Incluir el día final\" para contar el primero y el último día." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuántas semanas hay entre dos fechas?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Se dividen los días por 7. La calculadora muestra las semanas completas más los días que sobran, por ejemplo 52 semanas, 1 día." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo se cuentan los meses?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Como meses de calendario, no como bloques de 30 días. Del 31 de enero al 28 de febrero es 1 mes, porque febrero no tiene día 31." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué cuenta como día hábil?",
+        "acceptedAnswer": { "@type": "Answer", "text": "De lunes a viernes. Por ahora no se descuentan los feriados." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Tiene en cuenta los años bisiestos?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sí. El 29 de febrero se cuenta siempre que caiga dentro del rango." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="logo" href="/es/">
+        <img src="/favicon.svg" alt="" width="24" height="24" />
+        DateDiffCalc
+      </a>
+      <nav class="lang-switch" aria-label="Idioma">
+        <a href="/" hreflang="en" lang="en">EN</a>
+        <a href="/es/" hreflang="es" lang="es" aria-current="page">ES</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Calculadora de días entre fechas</h1>
+      <p class="lede">Calculá cuántos días, semanas, meses o años hay entre dos fechas.</p>
+
+      <section class="card" aria-label="Calculadora">
+        <div class="dates">
+          <div class="field">
+            <label for="start">Fecha inicial</label>
+            <div class="field-row">
+              <input type="date" id="start" name="start" />
+              <button type="button" class="btn-ghost" data-today="start">Hoy</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn-ghost swap" id="swap" aria-label="Intercambiar fechas" title="Intercambiar fechas">⇄</button>
+
+          <div class="field">
+            <label for="end">Fecha final</label>
+            <div class="field-row">
+              <input type="date" id="end" name="end" />
+              <button type="button" class="btn-ghost" data-today="end">Hoy</button>
+            </div>
+          </div>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="inclusive" />
+          Incluir el día final (+1 día)
+        </label>
+
+        <div class="result" aria-live="polite">
+          <p class="result-main" id="r-days">—</p>
+          <p class="result-note" id="r-note"></p>
+          <dl class="result-grid">
+            <div><dt>Semanas</dt><dd id="r-weeks">—</dd></div>
+            <div><dt>Meses</dt><dd id="r-months">—</dd></div>
+            <div><dt>Años, meses y días</dt><dd id="r-ymd">—</dd></div>
+            <div><dt>Días hábiles (lun–vie)</dt><dd id="r-business">—</dd></div>
+            <div><dt>Horas</dt><dd id="r-hours">—</dd></div>
+            <div><dt>Años (decimal)</dt><dd id="r-years">—</dd></div>
+          </dl>
+          <button type="button" class="btn-primary" id="copy" disabled>Copiar resultado</button>
+        </div>
+      </section>
+
+      <article class="content">
+        <h2>Cómo usar la calculadora</h2>
+        <ol>
+          <li>Elegí la fecha inicial y la final. Con <strong>Hoy</strong> se completa la fecha actual.</li>
+          <li>Tildá <strong>Incluir el día final</strong> si tienen que contar el primero y el último día, por ejemplo en un viaje o un contrato.</li>
+          <li>El resultado se actualiza al instante. <strong>Copiar resultado</strong> también copia un link con tus fechas para compartirlo.</li>
+        </ol>
+
+        <h2>Cómo se calculan los días entre dos fechas</h2>
+        <p>La calculadora resta la fecha inicial a la fecha final. Del 1 al 10 de marzo hay <strong>9 días</strong>. Si contás también el día final, son <strong>10 días</strong>.</p>
+        <p>Las semanas son los días divididos por 7. Los meses se cuentan como meses de calendario, así que el resultado coincide con lo que contarías en un almanaque en vez de suponer que todos los meses tienen 30 días. Los años bisiestos se tienen en cuenta automáticamente.</p>
+
+        <h2>Preguntas frecuentes</h2>
+        <h3>¿La calculadora incluye el día final?</h3>
+        <p>No por defecto, que es la forma estándar de contar días transcurridos. Tildá "Incluir el día final" para contar el primero y el último día.</p>
+        <h3>¿Cuántas semanas hay entre dos fechas?</h3>
+        <p>Se dividen los días por 7. La calculadora muestra las semanas completas más los días que sobran, por ejemplo 52 semanas, 1 día.</p>
+        <h3>¿Cómo se cuentan los meses?</h3>
+        <p>Como meses de calendario, no como bloques de 30 días. Del 31 de enero al 28 de febrero es 1 mes, porque febrero no tiene día 31.</p>
+        <h3>¿Qué cuenta como día hábil?</h3>
+        <p>De lunes a viernes. Por ahora no se descuentan los feriados.</p>
+        <h3>¿Tiene en cuenta los años bisiestos?</h3>
+        <p>Sí. El 29 de febrero se cuenta siempre que caiga dentro del rango.</p>
+        <h3>¿Mis datos se envían a algún lado?</h3>
+        <p>No. Todo se calcula en tu navegador.</p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 DateDiffCalc · <a href="/" hreflang="en" lang="en">Days Between Dates Calculator</a></p>
+    </footer>
+  </div>
+
+  <script src="/script.js" defer></script>
+</body>
+</html>
