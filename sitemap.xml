@@ -28,4 +28,18 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://datediffcalc.com/es/sumar-dias/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://datediffcalc.com/add-days/" />
   </url>
+  <url>
+    <loc>https://datediffcalc.com/business-days/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://datediffcalc.com/business-days/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://datediffcalc.com/es/dias-habiles/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://datediffcalc.com/business-days/" />
+  </url>
+  <url>
+    <loc>https://datediffcalc.com/es/dias-habiles/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://datediffcalc.com/business-days/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://datediffcalc.com/es/dias-habiles/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://datediffcalc.com/business-days/" />
+  </url>
 </urlset>

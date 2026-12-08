@@ -8,6 +8,8 @@
 - [Calculadora de días entre fechas](https://datediffcalc.com/es/): the same tool in Spanish.
 - [Add or Subtract Days to a Date](https://datediffcalc.com/add-days/): add or subtract days, weeks, months, years or business days (Mon–Fri) from a date.
 - [Sumar o restar días a una fecha](https://datediffcalc.com/es/sumar-dias/): the same tool in Spanish.
+- [Business Days Calculator (Argentina)](https://datediffcalc.com/business-days/): count business days between two dates or add business days to a date, skipping weekends and Argentina national holidays and non-working days (2026–2027).
+- [Calculadora de días hábiles](https://datediffcalc.com/es/dias-habiles/): the same tool in Spanish, with the full list of Argentina holidays.
 
 ## Shareable links
 
