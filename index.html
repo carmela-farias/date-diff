@@ -3,36 +3,178 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Date Difference Calculator</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
-  <link rel="stylesheet" href="styles.css" />
+  <title>Days Between Dates Calculator – Days, Weeks &amp; Months | DateDiffCalc</title>
+  <meta name="description" content="Free calculator for the number of days between two dates. Get the result in days, weeks, months, years, hours and business days instantly. Includes the option to count the end date." />
+  <link rel="canonical" href="https://datediffcalc.com/" />
+  <link rel="alternate" hreflang="en" href="https://datediffcalc.com/" />
+  <link rel="alternate" hreflang="es" href="https://datediffcalc.com/es/" />
+  <link rel="alternate" hreflang="x-default" href="https://datediffcalc.com/" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DateDiffCalc" />
+  <meta property="og:url" content="https://datediffcalc.com/" />
+  <meta property="og:title" content="Days Between Dates Calculator" />
+  <meta property="og:description" content="How many days, weeks or months are there between two dates? Find out instantly." />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="es_AR" />
+  <meta property="og:image" content="https://datediffcalc.com/img/og-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Days Between Dates Calculator – how many days between two dates" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://datediffcalc.com/img/og-en.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Days Between Dates Calculator",
+    "url": "https://datediffcalc.com/",
+    "description": "Calculate the number of days, weeks, months, years, hours and business days between two dates.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do you calculate the number of days between two dates?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Subtract the start date from the end date. From January 1 to January 31 there are 30 days. If you also count the end date, there are 31." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the calculator include the end date?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Not by default, which is the standard way to count elapsed days. Tick \"Include end date\" to count both the first and the last day." }
+      },
+      {
+        "@type": "Question",
+        "name": "How many weeks are there between two dates?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Divide the number of days by 7. The calculator shows full weeks plus the remaining days, for example 52 weeks, 1 day." }
+      },
+      {
+        "@type": "Question",
+        "name": "How are months counted?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Months are counted as calendar months, not as 30-day blocks. From January 31 to February 28 is 1 month, because February has no 31st." }
+      },
+      {
+        "@type": "Question",
+        "name": "What counts as a business day?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Monday to Friday. Public holidays are not subtracted." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it account for leap years?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. February 29 is counted whenever it falls inside the range." }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <div class="container">
-    <h1>Date Difference Calculator</h1>
-    <div class="form-group">
-      <label for="start">Start Date:</label>
-      <input type="text" id="start" placeholder="Select start date" />
-    </div>
-    <div class="form-group">
-      <label for="end">End Date:</label>
-      <input type="text" id="end" placeholder="Select end date" />
-    </div>
-    <div class="form-group">
-      <label for="unit">Display As:</label>
-      <select id="unit">
-        <option value="days">Days</option>
-        <option value="hours">Hours</option>
-        <option value="weeks">Weeks</option>
-        <option value="months">Months</option>
-        <option value="percentYear">% of a Year</option>
-      </select>
-    </div>
-    <div class="result" id="result"></div>
-    <button id="copyBtn">Copy Result</button>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="logo" href="/">
+        <img src="/favicon.svg" alt="" width="24" height="24" />
+        DateDiffCalc
+      </a>
+      <nav class="lang-switch" aria-label="Language">
+        <a href="/" hreflang="en" lang="en" aria-current="page">EN</a>
+        <a href="/es/" hreflang="es" lang="es">ES</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Days Between Dates Calculator</h1>
+      <p class="lede">Find out how many days, weeks, months or years there are between two dates.</p>
+
+      <section class="card" aria-label="Calculator">
+        <div class="dates">
+          <div class="field">
+            <label for="start">Start date</label>
+            <div class="field-row">
+              <input type="date" id="start" name="start" />
+              <button type="button" class="btn-ghost" data-today="start">Today</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn-ghost swap" id="swap" aria-label="Swap dates" title="Swap dates">⇄</button>
+
+          <div class="field">
+            <label for="end">End date</label>
+            <div class="field-row">
+              <input type="date" id="end" name="end" />
+              <button type="button" class="btn-ghost" data-today="end">Today</button>
+            </div>
+          </div>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="inclusive" />
+          Include end date (+1 day)
+        </label>
+
+        <div class="result" aria-live="polite">
+          <p class="result-main" id="r-days">—</p>
+          <p class="result-note" id="r-note"></p>
+          <dl class="result-grid">
+            <div><dt>Weeks</dt><dd id="r-weeks">—</dd></div>
+            <div><dt>Months</dt><dd id="r-months">—</dd></div>
+            <div><dt>Years, months, days</dt><dd id="r-ymd">—</dd></div>
+            <div><dt>Business days (Mon–Fri)</dt><dd id="r-business">—</dd></div>
+            <div><dt>Hours</dt><dd id="r-hours">—</dd></div>
+            <div><dt>Years (decimal)</dt><dd id="r-years">—</dd></div>
+          </dl>
+          <button type="button" class="btn-primary" id="copy" disabled>Copy result</button>
+        </div>
+      </section>
+
+      <article class="content">
+        <h2>How to use the calculator</h2>
+        <ol>
+          <li>Pick a start date and an end date. Use <strong>Today</strong> to fill in the current date.</li>
+          <li>Tick <strong>Include end date</strong> if both the first and the last day should count, such as for a trip or a contract.</li>
+          <li>The result updates instantly. <strong>Copy result</strong> also copies a link with your dates so you can share it.</li>
+        </ol>
+
+        <h2>How the days between two dates are calculated</h2>
+        <p>The calculator subtracts the start date from the end date. From March 1 to March 10 there are <strong>9 days</strong>. Counting the end date as well gives <strong>10 days</strong>.</p>
+        <p>Weeks are the days divided by 7. Months are counted as calendar months, so the result matches what you would count on a calendar rather than assuming every month has 30 days. Leap years are handled automatically.</p>
+
+        <h2>Frequently asked questions</h2>
+        <h3>Does the calculator include the end date?</h3>
+        <p>Not by default, which is the standard way to count elapsed days. Tick "Include end date" to count both the first and the last day.</p>
+        <h3>How many weeks are there between two dates?</h3>
+        <p>Divide the number of days by 7. The calculator shows full weeks plus the remaining days, for example 52 weeks, 1 day.</p>
+        <h3>How are months counted?</h3>
+        <p>Months are counted as calendar months, not as 30-day blocks. From January 31 to February 28 is 1 month, because February has no 31st.</p>
+        <h3>What counts as a business day?</h3>
+        <p>Monday to Friday. Public holidays are not subtracted.</p>
+        <h3>Does it account for leap years?</h3>
+        <p>Yes. February 29 is counted whenever it falls inside the range.</p>
+        <h3>Is my data sent anywhere?</h3>
+        <p>No. Everything is calculated in your browser.</p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 DateDiffCalc · <a href="/es/" hreflang="es" lang="es">Calculadora de días entre fechas</a></p>
+    </footer>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-  <script src="script.js"></script>
+  <script src="/script.js" defer></script>
 </body>
 </html>

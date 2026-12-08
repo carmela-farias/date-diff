@@ -1,0 +1,13 @@
+# DateDiffCalc
+
+> Free calculator for the number of days between two dates, with results in days, weeks, months, years, hours and business days (Monday–Friday). Available in English and Spanish. Everything runs in the browser.
+
+## Tools
+
+- [Days Between Dates Calculator](https://datediffcalc.com/): days, weeks, months, years, hours and business days between two dates, with an option to include the end date.
+- [Calculadora de días entre fechas](https://datediffcalc.com/es/): the same tool in Spanish.
+
+## Shareable links
+
+Any result can be linked with URL parameters, for example:
+https://datediffcalc.com/?start=2026-01-01&end=2026-12-31&inclusive=1
