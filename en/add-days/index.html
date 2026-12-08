@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add or Subtract Days to a Date – Date Calculator | DateDiffCalc</title>
+  <meta name="description" content="Free date calculator to add or subtract days, weeks, months or years from any date. Find out what date it will be in 30, 60 or 90 days, with business days (Mon–Fri) support." />
+  <link rel="canonical" href="https://datediffcalc.com/en/add-days/" />
+  <link rel="alternate" hreflang="en" href="https://datediffcalc.com/en/add-days/" />
+  <link rel="alternate" hreflang="es" href="https://datediffcalc.com/sumar-dias/" />
+  <link rel="alternate" hreflang="x-default" href="https://datediffcalc.com/sumar-dias/" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DateDiffCalc" />
+  <meta property="og:url" content="https://datediffcalc.com/en/add-days/" />
+  <meta property="og:title" content="Add or Subtract Days to a Date" />
+  <meta property="og:description" content="What date will it be in 90 days? Add or subtract days, weeks, months or years instantly." />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="es_AR" />
+  <meta property="og:image" content="https://datediffcalc.com/img/og-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://datediffcalc.com/img/og-en.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif&amp;display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Add or Subtract Days Calculator",
+    "url": "https://datediffcalc.com/en/add-days/",
+    "description": "Add or subtract days, weeks, months, years or business days from a date.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I find the date 90 days from today?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Leave the start date on today, choose Add, type 90 and pick Days. The calculator shows the resulting date and its day of the week." }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens when I add a month to January 31?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The result moves to the last day of February (28 or 29), because February has no 31st. The same rule applies to any month that is shorter than the start month." }
+      },
+      {
+        "@type": "Question",
+        "name": "How are business days counted?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Saturdays and Sundays are skipped, so adding 1 business day to a Friday gives the following Monday. Public holidays are not skipped." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the start date counted?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Adding 1 day to Monday gives Tuesday." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="/en/">
+        <img src="/favicon.svg" alt="" width="22" height="22" />
+        DateDiffCalc
+      </a>
+      <nav class="tools-nav" aria-label="Tools">
+        <a href="/en/">Days between dates</a>
+        <a href="/en/add-days/" aria-current="page">Add or subtract days</a>
+        <a href="/en/business-days/">Business days <svg class="flag flag-sm" width="16" height="11" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" rx="2" fill="#74acdf"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><circle cx="12" cy="8" r="1.9" fill="#f6b40e"/></svg></a>
+      </nav>
+      <nav class="lang-switch" aria-label="Language">
+        <a href="/en/add-days/" hreflang="en" lang="en" aria-current="page">EN</a>
+        <a href="/sumar-dias/" hreflang="es" lang="es">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <h1>Add or subtract days</h1>
+      <p class="lede">Find the date that comes a number of days, weeks, months or years before or after another date.</p>
+    </div>
+
+    <section class="calc" aria-label="Calculator">
+      <div class="calc-inputs">
+        <div class="field">
+          <div class="field-head">
+            <label for="start">Start date</label>
+            <button type="button" class="link-btn" data-today="start">Today</button>
+          </div>
+          <input type="date" id="start" name="date" />
+        </div>
+
+        <div class="change-row">
+          <div>
+            <span class="label" id="op-label">Operation</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="op-label">
+              <label><input type="radio" name="op" value="add" checked /><span>+ Add</span></label>
+              <label><input type="radio" name="op" value="subtract" /><span>− Subtract</span></label>
+            </div>
+          </div>
+          <div>
+            <label class="label" for="amount">Amount</label>
+            <div class="amount-group">
+              <input type="number" id="amount" name="n" min="0" max="100000" step="1" inputmode="numeric" />
+              <select id="unit" name="unit" aria-label="Unit">
+              <option value="days">Days</option>
+              <option value="weeks">Weeks</option>
+              <option value="months">Months</option>
+              <option value="years">Years</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="presets" aria-label="Quick amounts">
+          <button type="button" class="chip" data-preset="7 days">7 days</button>
+          <button type="button" class="chip" data-preset="30 days">30 days</button>
+          <button type="button" class="chip" data-preset="60 days">60 days</button>
+          <button type="button" class="chip" data-preset="90 days">90 days</button>
+          <button type="button" class="chip" data-preset="6 months">6 months</button>
+          <button type="button" class="chip" data-preset="1 years">1 year</button>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="business" />
+          <span>Business days only <span class="hint">skips weekends</span></span>
+        </label>
+      </div>
+
+      <div class="calc-result" aria-live="polite">
+        <p class="result-main result-date" id="r-date">—</p>
+        <p class="result-note" id="r-note"></p>
+        <dl class="breakdown">
+          <div><dt>Day of the week</dt><dd id="r-weekday">—</dd></div>
+          <div><dt>Day of the year</dt><dd id="r-doy">—</dd></div>
+          <div><dt>ISO week</dt><dd id="r-week">—</dd></div>
+          <div><dt>Days in between</dt><dd id="r-between">—</dd></div>
+        </dl>
+        <div class="result-actions">
+          <button type="button" class="btn" id="copy" disabled>Copy result</button>
+        </div>
+      </div>
+    </section>
+
+    <article class="content">
+        <section>
+          <h2>How it works</h2>
+          <ol class="steps">
+            <li>Pick a start date, or leave it on today.</li>
+            <li>Choose <strong>Add</strong> or <strong>Subtract</strong>, then an amount and a unit.</li>
+            <li>Tick <strong>Business days only</strong> to skip Saturdays and Sundays, for delivery times or payment terms.</li>
+          </ol>
+          <p>The start date itself isn't counted, so Monday plus 1 day is Tuesday. When a month is too short, the result lands on its <mark>last day</mark>: January 31 plus 1 month is February 28, or 29 in a leap year.</p>
+          <ul class="examples">
+            <li>Dec 8, 2026 + 90 days → <strong>Monday, March 8, 2027</strong></li>
+            <li>Friday + 1 business day → <strong>the following Monday</strong></li>
+            <li>Jan 31, 2024 + 1 month → <strong>February 29, 2024</strong></li>
+          </ul>
+        </section>
+
+        <section class="faq">
+          <h2>Frequently asked questions</h2>
+          <details>
+            <summary>How do I find the date 90 days from today?</summary>
+            <p>Leave the start date on today, choose Add, type 90 and pick Days. The calculator shows the resulting date and its day of the week.</p>
+          </details>
+          <details>
+            <summary>What happens when I add a month to January 31?</summary>
+            <p>The result moves to the last day of February (28 or 29), because February has no 31st. The same rule applies to any month that is shorter than the start month.</p>
+          </details>
+          <details>
+            <summary>How are business days counted?</summary>
+            <p>Saturdays and Sundays are skipped, so adding 1 business day to a Friday gives the following Monday. Public holidays are not skipped.</p>
+          </details>
+          <details>
+            <summary>Is the start date counted?</summary>
+            <p>No. Adding 1 day to Monday gives Tuesday.</p>
+          </details>
+        </section>
+
+        <a class="related" href="/en/">
+          <span><small>Need a count instead?</small><strong>Days between two dates</strong></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 DateDiffCalc</p>
+      <p><a href="/sumar-dias/" hreflang="es" lang="es">Sumar días a una fecha</a></p>
+    </div>
+  </footer>
+
+  <script src="/add-days.js" defer></script>
+</body>
+</html>

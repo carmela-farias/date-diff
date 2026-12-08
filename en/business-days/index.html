@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Days Calculator with Argentina Holidays 2026–2027 | DateDiffCalc</title>
+  <meta name="description" content="Count business days between two dates or add business days to a date, skipping weekends and Argentina's national holidays and non-working days for 2026 and 2027." />
+  <link rel="canonical" href="https://datediffcalc.com/en/business-days/" />
+  <link rel="alternate" hreflang="en" href="https://datediffcalc.com/en/business-days/" />
+  <link rel="alternate" hreflang="es" href="https://datediffcalc.com/dias-habiles/" />
+  <link rel="alternate" hreflang="x-default" href="https://datediffcalc.com/dias-habiles/" />
+  <meta name="theme-color" content="#17161c" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DateDiffCalc" />
+  <meta property="og:url" content="https://datediffcalc.com/en/business-days/" />
+  <meta property="og:title" content="Business days calculator (Argentina holidays)" />
+  <meta property="og:description" content="Count or add business days, skipping weekends and Argentina's national holidays." />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="es_AR" />
+  <meta property="og:image" content="https://datediffcalc.com/img/og-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://datediffcalc.com/img/og-en.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif&amp;display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Business days calculator (Argentina holidays)",
+  "url": "https://datediffcalc.com/en/business-days/",
+  "description": "Count business days between two dates or add business days to a date, skipping weekends and Argentina's national holidays and non-working days for 2026 and 2027.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a business day in Argentina?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Monday to Friday, except national holidays. Non-working days (tourism days and Holy Thursday) are business days for employers who decide to open, so the calculator lets you choose."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are provincial holidays included?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Only national holidays and national non-working days are skipped."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many business days are there in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026 has 261 weekdays. 18 of them are national holidays or non-working days, which leaves 243 business days, or 246 if you don't skip non-working days."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which years are covered?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026 and 2027. For dates outside those years only weekends are skipped, and the calculator warns you."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="/en/">
+        <img src="/favicon.svg" alt="" width="22" height="22" />
+        DateDiffCalc
+      </a>
+      <nav class="tools-nav" aria-label="Tools">
+        <a href="/en/">Days between dates</a>
+        <a href="/en/add-days/">Add or subtract days</a>
+        <a href="/en/business-days/" aria-current="page">Business days <svg class="flag flag-sm" width="16" height="11" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" rx="2" fill="#74acdf"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><circle cx="12" cy="8" r="1.9" fill="#f6b40e"/></svg></a>
+      </nav>
+      <nav class="lang-switch" aria-label="Language">
+        <a href="/en/business-days/" hreflang="en" lang="en" aria-current="page">EN</a>
+        <a href="/dias-habiles/" hreflang="es" lang="es">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <h1>Business days <svg class="flag" width="22" height="15" viewBox="0 0 24 16" role="img" aria-label="Argentina"><rect width="24" height="16" rx="2" fill="#74acdf"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><circle cx="12" cy="8" r="1.9" fill="#f6b40e"/></svg></h1>
+      <p class="lede">Count working days between two dates, or add them to a date. Skips weekends and Argentina's national holidays.</p>
+    </div>
+
+    <section class="calc" aria-label="Calculator">
+      <div class="calc-inputs">
+        <div class="segmented segmented-full mode-switch" role="radiogroup" aria-label="Mode">
+          <label><input type="radio" name="mode" value="count" checked /><span>Count between dates</span></label>
+          <label><input type="radio" name="mode" value="add" /><span>Add business days</span></label>
+        </div>
+
+        <div id="pane-count" class="pane">
+          <div class="date-pair">
+            <div class="field">
+              <div class="field-head">
+                <label for="start">Start date</label>
+                <button type="button" class="link-btn" data-today="start">Today</button>
+              </div>
+              <input type="date" id="start" name="start" />
+            </div>
+
+            <button type="button" class="swap" id="swap" aria-label="Swap dates" title="Swap dates"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16m0 0-3.5-3.5M20 8l-3.5 3.5M20 16H4m0 0 3.5-3.5M4 16l3.5 3.5"/></svg></button>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="end">End date</label>
+                <button type="button" class="link-btn" data-today="end">Today</button>
+              </div>
+              <input type="date" id="end" name="end" />
+            </div>
+          </div>
+          <label class="check">
+            <input type="checkbox" id="inclusive" checked />
+            <span>Include end date <span class="hint">counts both days</span></span>
+          </label>
+        </div>
+
+        <div id="pane-add" class="pane" hidden>
+          <div class="field">
+            <div class="field-head">
+              <label for="from">Start date</label>
+              <button type="button" class="link-btn" data-today="from">Today</button>
+            </div>
+            <input type="date" id="from" name="date" />
+          </div>
+          <div class="change-row">
+            <div>
+              <span class="label" id="op-label">Operation</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="op-label">
+                <label><input type="radio" name="op" value="add" checked /><span>+ Add</span></label>
+                <label><input type="radio" name="op" value="subtract" /><span>− Subtract</span></label>
+              </div>
+            </div>
+            <div>
+              <label class="label" for="amount">Business days</label>
+              <input type="number" id="amount" name="n" min="0" max="5000" step="1" inputmode="numeric" />
+            </div>
+          </div>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="nonwork" checked />
+          <span>Also skip non-working days <span class="hint">tourism days, Holy Thursday</span></span>
+        </label>
+      </div>
+
+      <div class="calc-result" aria-live="polite">
+        <p class="result-main" id="r-main">—</p>
+        <p class="result-note" id="r-note"></p>
+        <p class="warn" id="r-warn" hidden></p>
+        <dl class="breakdown">
+          <div><dt id="r-k1"></dt><dd id="r-v1">—</dd></div>
+          <div><dt id="r-k2"></dt><dd id="r-v2">—</dd></div>
+          <div><dt id="r-k3"></dt><dd id="r-v3">—</dd></div>
+          <div><dt id="r-k4"></dt><dd id="r-v4">—</dd></div>
+        </dl>
+        <p class="h-list-title" id="r-list-title"></p>
+        <ul class="h-list" id="r-list"></ul>
+        <div class="result-actions">
+          <button type="button" class="btn" id="copy" disabled>Copy result</button>
+        </div>
+      </div>
+    </section>
+
+    <article class="content">
+        <section>
+          <h2>How it works</h2>
+          <p>A business day is any day from Monday to Friday that isn't a national holiday. In <strong>Count</strong> mode both dates are included by default, so Monday to Friday of the same week is <mark>5 business days</mark>. In <strong>Add</strong> mode the start date isn't counted: Friday plus 1 business day is the next Monday, or Tuesday if Monday is a holiday.</p>
+          <p><strong>Non-working days</strong> (tourism days and Holy Thursday) are optional for private employers, so you can choose whether to skip them. Provincial and local holidays are not included.</p>
+        </section>
+
+        <section>
+          <h2>Argentina holidays</h2>
+          <h3>Argentina holidays 2026</h3>
+          <div class="table-wrap">
+          <table class="h-table">
+            <tbody>
+            <tr><td class="h-date">Thu, Jan 1</td><td>New Year's Day</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            <tr><td class="h-date">Mon, Feb 16</td><td>Carnival</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            <tr><td class="h-date">Tue, Feb 17</td><td>Carnival</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            <tr><td class="h-date">Mon, Mar 23</td><td>Tourism non-working day</td><td><span class="tag tag-nonwork">Non-working day</span></td></tr>
+            <tr><td class="h-date">Tue, Mar 24</td><td>Day of Remembrance for Truth and Justice</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            <tr><td class="h-date">Thu, Apr 2</td><td>Malvinas Veterans Day (and Holy Thursday)</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            <tr><td class="h-date">Fri, Apr 3</td><td>Good Friday</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            <tr><td class="h-date">Fri, May 1</td><td>Labour Day</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            <tr><td class="h-date">Mon, May 25</td><td>May Revolution Day</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            <tr><td class="h-date">Mon, Jun 15</td><td>General Güemes Day (moved from June 17)</td><td><span class="tag tag-moved">Movable holiday</span></td></tr>
+            <tr class="is-weekend"><td class="h-date">Sat, Jun 20</td><td>General Belgrano Day (Flag Day)</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            <tr><td class="h-date">Thu, Jul 9</td><td>Independence Day</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            <tr><td class="h-date">Fri, Jul 10</td><td>Tourism non-working day</td><td><span class="tag tag-nonwork">Non-working day</span></td></tr>
+            <tr><td class="h-date">Mon, Aug 17</td><td>General San Martín Day</td><td><span class="tag tag-moved">Movable holiday</span></td></tr>
+            <tr><td class="h-date">Mon, Oct 12</td><td>Day of Respect for Cultural Diversity</td><td><span class="tag tag-moved">Movable holiday</span></td></tr>
+            <tr><td class="h-date">Mon, Nov 23</td><td>National Sovereignty Day (moved from November 20)</td><td><span class="tag tag-moved">Movable holiday</span></td></tr>
+            <tr><td class="h-date">Mon, Dec 7</td><td>Tourism non-working day</td><td><span class="tag tag-nonwork">Non-working day</span></td></tr>
+            <tr><td class="h-date">Tue, Dec 8</td><td>Immaculate Conception</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            <tr><td class="h-date">Fri, Dec 25</td><td>Christmas Day</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            </tbody>
+          </table>
+          </div>
+          <h3>Argentina holidays 2027</h3>
+          <p class="note-box">Tourism non-working days for 2027 haven't been announced yet, and National Sovereignty Day falls on Saturday, November 20 unless the government moves it. This list will be updated when they're published.</p>
+          <div class="table-wrap">
+          <table class="h-table">
+            <tbody>
+            <tr><td class="h-date">Fri, Jan 1</td><td>New Year's Day</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            <tr><td class="h-date">Mon, Feb 8</td><td>Carnival</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            <tr><td class="h-date">Tue, Feb 9</td><td>Carnival</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            <tr><td class="h-date">Wed, Mar 24</td><td>Day of Remembrance for Truth and Justice</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            <tr><td class="h-date">Thu, Mar 25</td><td>Holy Thursday</td><td><span class="tag tag-nonwork">Non-working day</span></td></tr>
+            <tr><td class="h-date">Fri, Mar 26</td><td>Good Friday</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            <tr><td class="h-date">Fri, Apr 2</td><td>Malvinas Veterans Day</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            <tr class="is-weekend"><td class="h-date">Sat, May 1</td><td>Labour Day</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            <tr><td class="h-date">Tue, May 25</td><td>May Revolution Day</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            <tr class="is-weekend"><td class="h-date">Sun, Jun 20</td><td>General Belgrano Day (Flag Day)</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            <tr><td class="h-date">Mon, Jun 21</td><td>General Güemes Day (moved from June 17)</td><td><span class="tag tag-moved">Movable holiday</span></td></tr>
+            <tr><td class="h-date">Fri, Jul 9</td><td>Independence Day</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            <tr><td class="h-date">Mon, Aug 16</td><td>General San Martín Day (moved from August 17)</td><td><span class="tag tag-moved">Movable holiday</span></td></tr>
+            <tr><td class="h-date">Mon, Oct 11</td><td>Day of Respect for Cultural Diversity (moved from October 12)</td><td><span class="tag tag-moved">Movable holiday</span></td></tr>
+            <tr class="is-weekend"><td class="h-date">Sat, Nov 20</td><td>National Sovereignty Day (move not confirmed)</td><td><span class="tag tag-moved">Movable holiday</span></td></tr>
+            <tr><td class="h-date">Wed, Dec 8</td><td>Immaculate Conception</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            <tr class="is-weekend"><td class="h-date">Sat, Dec 25</td><td>Christmas Day</td><td><span class="tag tag-fixed">Fixed holiday</span></td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="sources">Sources: Law 27,399, Resolution 164/2025 (Chief of Cabinet) and Decree 614/2025.</p>
+        </section>
+
+        <section class="faq">
+          <h2>Frequently asked questions</h2>
+          <details>
+            <summary>What is a business day in Argentina?</summary>
+            <p>Monday to Friday, except national holidays. Non-working days (tourism days and Holy Thursday) are business days for employers who decide to open, so the calculator lets you choose.</p>
+          </details>
+          <details>
+            <summary>Are provincial holidays included?</summary>
+            <p>No. Only national holidays and national non-working days are skipped.</p>
+          </details>
+          <details>
+            <summary>How many business days are there in 2026?</summary>
+            <p>2026 has 261 weekdays. 18 of them are national holidays or non-working days, which leaves 243 business days, or 246 if you don't skip non-working days.</p>
+          </details>
+          <details>
+            <summary>Which years are covered?</summary>
+            <p>2026 and 2027. For dates outside those years only weekends are skipped, and the calculator warns you.</p>
+          </details>
+        </section>
+
+        <a class="related" href="/en/">
+          <span><small>Need calendar days instead?</small><strong>Days between two dates</strong></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 DateDiffCalc</p>
+      <p><a href="/dias-habiles/" hreflang="es" lang="es">Calculadora de días hábiles</a></p>
+    </div>
+  </footer>
+
+  <script type="application/json" id="labels">{"count": ["Calendar days", "Weekend days", "Holidays on weekdays", "Share of business days"], "add": ["Calendar days", "Weekend days skipped", "Holidays skipped", "Result date"]}</script>
+  <script src="/holidays-ar.js" defer></script>
+  <script src="/business-days.js" defer></script>
+</body>
+</html>
