@@ -28,7 +28,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif&amp;display=swap" />
   <link rel="stylesheet" href="/styles.css" />
 
   <script type="application/ld+json">
@@ -85,95 +85,131 @@
   </script>
 </head>
 <body>
-  <div class="wrap">
-    <header class="site-header">
+  <header class="site-header">
+    <div class="wrap header-inner">
       <a class="logo" href="/es/">
-        <img src="/favicon.svg" alt="" width="24" height="24" />
+        <img src="/favicon.svg" alt="" width="22" height="22" />
         DateDiffCalc
       </a>
+      <nav class="tools-nav" aria-label="Herramientas">
+        <a href="/es/" aria-current="page">Días entre fechas</a>
+        <a href="/es/sumar-dias/">Sumar o restar días</a>
+      </nav>
       <nav class="lang-switch" aria-label="Idioma">
         <a href="/" hreflang="en" lang="en">EN</a>
         <a href="/es/" hreflang="es" lang="es" aria-current="page">ES</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <main>
-      <h1>Calculadora de días entre fechas</h1>
-      <p class="lede">Calculá cuántos días, semanas, meses o años hay entre dos fechas.</p>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Días entre fechas</h1>
+      <p class="lede">Contá los días, semanas y meses entre dos fechas. El resultado se actualiza al instante.</p>
+    </div>
 
-      <section class="card" aria-label="Calculadora">
-        <div class="dates">
+    <section class="calc" aria-label="Calculadora">
+      <div class="calc-inputs">
+        <div class="date-pair">
           <div class="field">
-            <label for="start">Fecha inicial</label>
-            <div class="field-row">
-              <input type="date" id="start" name="start" />
-              <button type="button" class="btn-ghost" data-today="start">Hoy</button>
+            <div class="field-head">
+              <label for="start">Fecha inicial</label>
+              <button type="button" class="link-btn" data-today="start">Hoy</button>
             </div>
+            <input type="date" id="start" name="start" />
           </div>
 
-          <button type="button" class="btn-ghost swap" id="swap" aria-label="Intercambiar fechas" title="Intercambiar fechas">⇄</button>
+          <button type="button" class="swap" id="swap" aria-label="Intercambiar fechas" title="Intercambiar fechas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16m0 0-3.5-3.5M20 8l-3.5 3.5M20 16H4m0 0 3.5-3.5M4 16l3.5 3.5"/></svg></button>
 
           <div class="field">
-            <label for="end">Fecha final</label>
-            <div class="field-row">
-              <input type="date" id="end" name="end" />
-              <button type="button" class="btn-ghost" data-today="end">Hoy</button>
+            <div class="field-head">
+              <label for="end">Fecha final</label>
+              <button type="button" class="link-btn" data-today="end">Hoy</button>
             </div>
+            <input type="date" id="end" name="end" />
           </div>
         </div>
 
         <label class="check">
           <input type="checkbox" id="inclusive" />
-          Incluir el día final (+1 día)
+          <span>Incluir el día final <span class="hint">+1 día</span></span>
         </label>
+      </div>
 
-        <div class="result" aria-live="polite">
-          <p class="result-main" id="r-days">—</p>
-          <p class="result-note" id="r-note"></p>
-          <dl class="result-grid">
-            <div><dt>Semanas</dt><dd id="r-weeks">—</dd></div>
-            <div><dt>Meses</dt><dd id="r-months">—</dd></div>
-            <div><dt>Años, meses y días</dt><dd id="r-ymd">—</dd></div>
-            <div><dt>Días hábiles (lun–vie)</dt><dd id="r-business">—</dd></div>
-            <div><dt>Horas</dt><dd id="r-hours">—</dd></div>
-            <div><dt>Años (decimal)</dt><dd id="r-years">—</dd></div>
-          </dl>
-          <button type="button" class="btn-primary" id="copy" disabled>Copiar resultado</button>
+      <div class="calc-result" aria-live="polite">
+        <p class="result-main" id="r-days">—</p>
+        <p class="result-note" id="r-note"></p>
+        <dl class="breakdown">
+          <div><dt>Semanas</dt><dd id="r-weeks">—</dd></div>
+          <div><dt>Meses</dt><dd id="r-months">—</dd></div>
+          <div><dt>Años, meses y días</dt><dd id="r-ymd">—</dd></div>
+          <div><dt>Días hábiles</dt><dd id="r-business">—</dd></div>
+          <div><dt>Horas</dt><dd id="r-hours">—</dd></div>
+          <div><dt>Años (decimal)</dt><dd id="r-years">—</dd></div>
+        </dl>
+        <div class="result-actions">
+          <button type="button" class="btn" id="copy" disabled>Copiar resultado</button>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <article class="content">
-        <h2>Cómo usar la calculadora</h2>
-        <ol>
-          <li>Elegí la fecha inicial y la final. Con <strong>Hoy</strong> se completa la fecha actual.</li>
-          <li>Tildá <strong>Incluir el día final</strong> si tienen que contar el primero y el último día, por ejemplo en un viaje o un contrato.</li>
-          <li>El resultado se actualiza al instante. <strong>Copiar resultado</strong> también copia un link con tus fechas para compartirlo.</li>
-        </ol>
+    <article class="content">
+        <section>
+          <h2>Cómo funciona</h2>
+          <ol class="steps">
+            <li>Elegí la fecha <strong>inicial</strong> y la <strong>final</strong>.</li>
+            <li>Tildá <strong>Incluir el día final</strong> si tienen que contar los dos días, como en un viaje o un contrato.</li>
+            <li>Copiá el resultado. El link guarda tus fechas para compartirlo.</li>
+          </ol>
+          <p>La calculadora resta la fecha inicial a la final: del 1 al 10 de marzo hay <mark>9 días</mark>, o 10 si contás el día final. Los meses son meses de calendario, no bloques de 30 días, y los años bisiestos se tienen en cuenta solos.</p>
+          <ul class="examples">
+            <li>1 ene → 31 dic 2026: <strong>364 días</strong> (52 semanas)</li>
+            <li>31 ene → 1 mar 2024: <strong>30 días</strong> (1 mes, 1 día)</li>
+            <li>Los días hábiles cuentan de lunes a viernes. Por ahora no se descuentan feriados.</li>
+          </ul>
+        </section>
 
-        <h2>Cómo se calculan los días entre dos fechas</h2>
-        <p>La calculadora resta la fecha inicial a la fecha final. Del 1 al 10 de marzo hay <strong>9 días</strong>. Si contás también el día final, son <strong>10 días</strong>.</p>
-        <p>Las semanas son los días divididos por 7. Los meses se cuentan como meses de calendario, así que el resultado coincide con lo que contarías en un almanaque en vez de suponer que todos los meses tienen 30 días. Los años bisiestos se tienen en cuenta automáticamente.</p>
+        <section class="faq">
+          <h2>Preguntas frecuentes</h2>
+          <details>
+            <summary>¿La calculadora incluye el día final?</summary>
+            <p>No por defecto, que es la forma estándar de contar días transcurridos. Tildá “Incluir el día final” para contar el primero y el último día.</p>
+          </details>
+          <details>
+            <summary>¿Cuántas semanas hay entre dos fechas?</summary>
+            <p>Se dividen los días por 7. La calculadora muestra las semanas completas más los días que sobran, por ejemplo 52 semanas, 1 día.</p>
+          </details>
+          <details>
+            <summary>¿Cómo se cuentan los meses?</summary>
+            <p>Como meses de calendario, no como bloques de 30 días. Del 31 de enero al 28 de febrero es 1 mes, porque febrero no tiene día 31.</p>
+          </details>
+          <details>
+            <summary>¿Qué cuenta como día hábil?</summary>
+            <p>De lunes a viernes. Por ahora no se descuentan los feriados.</p>
+          </details>
+          <details>
+            <summary>¿Tiene en cuenta los años bisiestos?</summary>
+            <p>Sí. El 29 de febrero se cuenta siempre que caiga dentro del rango.</p>
+          </details>
+          <details>
+            <summary>¿Mis datos se envían a algún lado?</summary>
+            <p>No. Todo se calcula en tu navegador.</p>
+          </details>
+        </section>
 
-        <h2>Preguntas frecuentes</h2>
-        <h3>¿La calculadora incluye el día final?</h3>
-        <p>No por defecto, que es la forma estándar de contar días transcurridos. Tildá "Incluir el día final" para contar el primero y el último día.</p>
-        <h3>¿Cuántas semanas hay entre dos fechas?</h3>
-        <p>Se dividen los días por 7. La calculadora muestra las semanas completas más los días que sobran, por ejemplo 52 semanas, 1 día.</p>
-        <h3>¿Cómo se cuentan los meses?</h3>
-        <p>Como meses de calendario, no como bloques de 30 días. Del 31 de enero al 28 de febrero es 1 mes, porque febrero no tiene día 31.</p>
-        <h3>¿Qué cuenta como día hábil?</h3>
-        <p>De lunes a viernes. Por ahora no se descuentan los feriados.</p>
-        <h3>¿Tiene en cuenta los años bisiestos?</h3>
-        <p>Sí. El 29 de febrero se cuenta siempre que caiga dentro del rango.</p>
-        <h3>¿Mis datos se envían a algún lado?</h3>
-        <p>No. Todo se calcula en tu navegador.</p>
-      </article>
-    </main>
+        <a class="related" href="/es/sumar-dias/">
+          <span><small>¿Necesitás una fecha?</small><strong>Sumar o restar días a una fecha</strong></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+    </article>
+  </main>
 
-    <footer class="site-footer">
-      <p>© 2026 DateDiffCalc · <a href="/" hreflang="en" lang="en">Days Between Dates Calculator</a></p>
-    </footer>
-  </div>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 DateDiffCalc</p>
+      <p><a href="/" hreflang="en" lang="en">Days Between Dates Calculator</a></p>
+    </div>
+  </footer>
 
   <script src="/script.js" defer></script>
 </body>

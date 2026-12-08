@@ -6,8 +6,11 @@
 
 - [Days Between Dates Calculator](https://datediffcalc.com/): days, weeks, months, years, hours and business days between two dates, with an option to include the end date.
 - [Calculadora de días entre fechas](https://datediffcalc.com/es/): the same tool in Spanish.
+- [Add or Subtract Days to a Date](https://datediffcalc.com/add-days/): add or subtract days, weeks, months, years or business days (Mon–Fri) from a date.
+- [Sumar o restar días a una fecha](https://datediffcalc.com/es/sumar-dias/): the same tool in Spanish.
 
 ## Shareable links
 
 Any result can be linked with URL parameters, for example:
 https://datediffcalc.com/?start=2026-01-01&end=2026-12-31&inclusive=1
+https://datediffcalc.com/add-days/?date=2026-12-08&op=add&n=90&unit=days

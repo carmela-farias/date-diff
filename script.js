@@ -36,8 +36,20 @@
 
   const DAY_MS = 864e5;
   const nf = new Intl.NumberFormat(lang);
-  const nf2 = new Intl.NumberFormat(lang, { maximumFractionDigits: 2 });
+  const nf2 = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const df = new Intl.DateTimeFormat(lang, { dateStyle: "long", timeZone: "UTC" });
+  const dfShort = new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+  // Big result: highlighted number + smaller unit.
+  function setBig(node, number, unit) {
+    const n = document.createElement("span");
+    n.className = "num";
+    n.textContent = number;
+    const u = document.createElement("span");
+    u.className = "unit";
+    u.textContent = unit;
+    node.replaceChildren(n, " ", u);
+  }
 
   const $ = (id) => document.getElementById(id);
   const el = {
@@ -135,8 +147,10 @@
     }
 
     const sign = r.reversed ? -1 : 1;
-    el.days.textContent = plural(sign * r.days, T.day);
-    el.note.textContent = [r.reversed ? T.reversed : "", el.inclusive.checked ? T.inclusive : T.exclusive]
+    setBig(el.days, nf.format(sign * r.days), r.days === 1 ? T.day[0] : T.day[1]);
+    const a = parse(el.start.value), b = parse(el.end.value);
+    const range = `${dfShort.format(Math.min(a, b))} → ${dfShort.format(Math.max(a, b))}`;
+    el.note.textContent = [range + " · " + (el.inclusive.checked ? T.inclusive : T.exclusive), r.reversed ? T.reversed : ""]
       .filter(Boolean)
       .join(" ");
     el.weeks.textContent = join([plural(r.weeks, T.week), r.weekRest ? plural(r.weekRest, T.day) : ""]);
